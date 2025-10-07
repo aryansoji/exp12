@@ -1,0 +1,18 @@
+# (Follow the same Arduino IDE setup as Experiment 9)
+# Hardware: Connect Servo VCC->5V, GND->GND, Signal->Pin 9.
+# 1. Upload the .ino code to your Arduino.
+
+# --- Running the Node ---
+# Open 3 separate terminals.
+
+# Terminal 1: Start ROS Master
+roscore
+
+# Terminal 2: Start the rosserial connection.
+rosrun rosserial_python serial_node.py /dev/ttyACM0
+
+# Terminal 3: Publish an angle to set the servo position.
+# Example for 90 degrees:
+rostopic pub /servo_angle std_msgs/UInt16 "data: 90" --once
+# Example for 0 degrees:
+rostopic pub /servo_angle std_msgs/UInt16 "data: 0" --once
